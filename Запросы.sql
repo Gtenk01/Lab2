@@ -22,18 +22,21 @@ WHERE round_time < INTERVAL '5 minutes';
 
 -- Задание 3. Создать таблицу, содержащую данные 1 запроса с указанием полученного опыта и времени, проведенного в раундах
 SELECT 
-    c.character_id,
-    c.user_id,
-    c.character_name,
-    c.character_level,
-    rr.round_id,
-    rr.xp_earned,
-    rr.round_time
+ c.character_id,
+ c.user_id,
+ c.character_name,
+ c.character_story,
+ c.character_level,
+ c.special_skills,
+ rr.round_id,
+ rr.xp_earned,
+ rr.round_time
 INTO target_characters_report
 FROM characters c
 JOIN round_results rr ON c.character_id = rr.character_id AND c.user_id = rr.user_id
 WHERE rr.is_team_winner = TRUE 
-  AND rr.xp_earned > 50;
+ AND rr.xp_earned > 50;
+
 
 
 -- Задание 4. Добавить в таблицу персонажей, среди умений которых отсутствует скрытность
@@ -71,14 +74,11 @@ WHERE character_story IS NULL
 SELECT 
     user_id,
     character_id,
-    SUM(xp_earned) AS всего_опыта,
-    SUM(round_time) AS всего_времени_интервал,
-    ROUND(EXTRACT(EPOCH FROM SUM(round_time)) / 3600.0, 2) AS всего_времени_в_часах, 
     CASE 
         WHEN EXTRACT(EPOCH FROM SUM(round_time)) > 0 
         THEN ROUND(SUM(xp_earned) / (EXTRACT(EPOCH FROM SUM(round_time)) / 3600.0), 2)
         ELSE 0 
-    END AS средний_опыт_в_час
+    END AS sredniy_exp
 FROM round_results
 GROUP BY user_id, character_id
 ORDER BY user_id, character_id;
