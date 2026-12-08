@@ -48,7 +48,7 @@ SELECT
     c.character_level, c.special_skills, rr.round_id, rr.xp_earned, rr.round_time
 FROM characters c
 JOIN round_results rr ON c.character_id = rr.character_id AND c.user_id = rr.user_id
-WHERE c.special_skills NOT ILIKE '%скрытность%';
+WHERE c.special_skills NOT ILIKE '%скрытн%';
 
 
 -- Задание 5. В созданной таблице обнулить уровень всем персонажам, ни разу не побеждавшим в раундах
