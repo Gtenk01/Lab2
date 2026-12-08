@@ -4,8 +4,8 @@ SELECT DISTINCT
     c.user_id,
     c.character_name,
     c.character_level,   
-    rr.is_team_winner AS команда_победила, 
-    rr.xp_earned AS полученный_опыт       
+    rr.is_team_winner AS team_pobedila, 
+    rr.xp_earned AS polucheniy_xp       
 FROM characters c
 JOIN round_results rr ON c.character_id = rr.character_id AND c.user_id = rr.user_id
 WHERE rr.is_team_winner = TRUE 
@@ -15,7 +15,7 @@ WHERE rr.is_team_winner = TRUE
 -- Задание 2. Выбрать всех пользователей, у которых время нахождения в раунде было меньше 5 минут
 SELECT DISTINCT 
     user_id, 
-    round_time AS время_в_раунде 
+    round_time AS time_in_round
 FROM round_results
 WHERE round_time < INTERVAL '5 minutes';
 
