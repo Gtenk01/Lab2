@@ -25,9 +25,7 @@ SELECT
     c.character_id,
     c.user_id,
     c.character_name,
-    c.character_story,
     c.character_level,
-    c.special_skills,
     rr.round_id,
     rr.xp_earned,
     rr.round_time
