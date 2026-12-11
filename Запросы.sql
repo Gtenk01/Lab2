@@ -51,7 +51,7 @@ INSERT INTO target_characters_report (
     xp_earned, 
     round_time
 )
-SELECT DISTINCT ON (rr.character_id, rr.user_id)
+SELECT DISTINCT ON (rr.character_id, rr.round_id, rr.user_id)
     rr.character_id, 
     rr.user_id, 
     c.character_name, 
@@ -68,8 +68,10 @@ WHERE (c.special_skills NOT ILIKE '%скрытн%' OR c.special_skills IS NULL)
       SELECT 1 
       FROM target_characters_report tcr
       WHERE tcr.character_id = rr.character_id 
+        AND tcr.round_id = rr.round_id
         AND tcr.user_id = rr.user_id
   );
+
 
 -- Задание 5. В созданной таблице обнулить уровень всем персонажам, ни разу не побеждавшим в раундах
 UPDATE target_characters_report tcr
